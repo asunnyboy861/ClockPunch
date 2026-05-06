@@ -12,16 +12,29 @@ Based on operation guide analysis, the following capabilities are required:
 
 | Capability | Status | Method |
 |------------|--------|--------|
-| Push Notifications | Pending | Xcode project configuration |
-| Background Modes - Location | Pending | Info.plist + entitlements |
-| In-App Purchase | Pending | Xcode project configuration |
+| Push Notifications | Configured | Xcode project Signing & Capabilities |
+| Background Modes - Location | Configured | Info.plist UIBackgroundModes + entitlements |
+| In-App Purchase | Configured | Xcode project Signing & Capabilities |
 
 ## Manual Configuration Required
 
 | Capability | Status | Steps |
 |------------|--------|-------|
 | iCloud (CloudKit) | Pending | 1. Open Xcode > Signing & Capabilities > + Capability > iCloud 2. Check CloudKit 3. Create CloudKit container: iCloud.com.zzoutuo.ClockPunch 4. Verify container in CloudKit Dashboard |
-| Location Services | Pending | 1. Add NSLocationAlwaysAndWhenInUseUsageDescription to Info.plist: "ClockPunch needs your location to verify you are at the work site when clocking in and to provide geofence notifications." 2. Add NSLocationWhenInUseUsageDescription to Info.plist: "ClockPunch needs your location to verify you are at the work site when clocking in." 3. Add UIBackgroundModes with location to Info.plist |
+
+## Info.plist Entries Configured
+
+| Key | Value | Purpose |
+|-----|-------|---------|
+| NSLocationWhenInUseUsageDescription | "ClockPunch needs your location to verify you are at the work site when clocking in." | Location permission prompt |
+| NSLocationAlwaysAndWhenInUseUsageDescription | "ClockPunch needs your location to verify you are at the work site when clocking in and to provide geofence notifications." | Background location permission |
+| UIBackgroundModes | ["location"] | Background location for geofence monitoring |
+
+## Entitlements Configured
+
+| Entitlement | Value | Purpose |
+|-------------|-------|---------|
+| com.apple.developer.in-app-payments | ["com.zzoutuo.ClockPunch.monthly", "com.zzoutuo.ClockPunch.yearly", "com.zzoutuo.ClockPunch.lifetime"] | StoreKit 2 IAP |
 
 ## No Configuration Needed
 - Camera (not required for MVP)
@@ -31,5 +44,6 @@ Based on operation guide analysis, the following capabilities are required:
 - Sign in with Apple (using email-based auth for MVP)
 
 ## Verification
-- Build succeeded after configuration: Pending
-- All entitlements correct: Pending
+- Build succeeded: Yes (May 5, 2026)
+- All entitlements correct: Yes
+- Info.plist entries present: Yes
